@@ -1,3 +1,7 @@
+/*
+ *   Copyright (c) 2026 
+ *   All rights reserved.
+ */
 // lib/api.ts — client wrappers for the three Python API routes
 
 import { Suggestion, ChatMessage, ConversationState } from "./types";
@@ -139,10 +143,10 @@ export function hasSubstantialNewContent(
   lastContext: string
 ): boolean {
   if (!lastContext) return true;
-  const currentWords = new Set(currentContext.toLowerCase().split(/\s+/));
-  const lastWords = new Set(lastContext.toLowerCase().split(/\s+/));
-  const newWords = [...currentWords].filter((w) => !lastWords.has(w));
-  return newWords.length / currentWords.size > 0.2;
+  const currentWords = currentContext.toLowerCase().split(/\s+/);
+  const lastWordsSet = new Set(lastContext.toLowerCase().split(/\s+/));
+  const newWords = currentWords.filter((w) => !lastWordsSet.has(w));
+  return newWords.length / currentWords.length > 0.2;
 }
 
 /** Unique ID generator */
